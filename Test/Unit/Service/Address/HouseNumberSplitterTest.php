@@ -1,13 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MageSuite\AddressSplitter\Test\Unit\Service\Address;
 
 class HouseNumberSplitterTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @var \MageSuite\AddressSplitter\Service\Address\HouseNumberSplitter
-     */
-    protected $houseNumberSplitter;
+    protected ?\MageSuite\AddressSplitter\Service\Address\HouseNumberSplitter $houseNumberSplitter;
 
     protected function setUp(): void
     {
@@ -17,12 +16,9 @@ class HouseNumberSplitterTest extends \PHPUnit\Framework\TestCase
 
     /**
      *
-     * @param string $street
-     * @param string $expectedStreet
-     * @param string $expectedHouseNumber
      * @dataProvider dataProviderStreets
      */
-    public function testItReturnsCorrectStreetParts($street, $expectedStreet, $expectedHouseNumber)
+    public function testItReturnsCorrectStreetParts(string $street, string $expectedStreet, string $expectedHouseNumber): void
     {
         $result = $this->houseNumberSplitter->splitStreet($street);
 
@@ -30,7 +26,7 @@ class HouseNumberSplitterTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals($expectedHouseNumber, $result[1]);
     }
 
-    public function dataProviderStreets()
+    public static function dataProviderStreets(): array
     {
         return [
             ['Strasseundhausnummer Str. 666g', 'Strasseundhausnummer Str.', '666g'],
